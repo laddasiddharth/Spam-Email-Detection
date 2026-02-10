@@ -29,15 +29,16 @@ A complete **End-to-End Machine Learning Project** that detects spam emails usin
 
 ## 📂 Project Structure
 
-| File                  | Description                                                                   |
-| :-------------------- | :---------------------------------------------------------------------------- |
-| `SpamDetection.ipynb` | **Jupyter Notebook** for data exploration, visualization, and model building. |
-| `app.py`              | **Flask Web Application** to interact with the model via a browser.           |
-| `email_monitor.py`    | **Automation Script** to connect to your email inbox and detect spam live.    |
-| `train_model.py`      | script to **retrain and save** the model (`.pkl` files) if data changes.      |
-| `spam.csv`            | The raw dataset used for training (SMS Spam Collection).                      |
-| `spam_model.pkl`      | The saved Machine Learning model (generated after training).                  |
-| `requirements.txt`    | List of Python dependencies.                                                  |
+| File                   | Description                                                                               |
+| :--------------------- | :---------------------------------------------------------------------------------------- |
+| `SpamDetection.ipynb`  | **Jupyter Notebook** for data exploration, visualization, and model building.             |
+| `app.py`               | **Flask Web Application** to interact with the model via a browser.                       |
+| `email_monitor.py`     | **Integration Script** to connect to real email accounts (Gmail/Outlook) and filter spam. |
+| `train_model.py`       | Script to **retrain and save** the model artifacts (`.pkl` files).                        |
+| `spam.csv`             | The raw dataset used for training (SMS Spam Collection).                                  |
+| `spam_model.pkl`       | The saved Machine Learning model.                                                         |
+| `tfidf_vectorizer.pkl` | The saved TF-IDF vectorizer (needed for text processing).                                 |
+| `requirements.txt`     | List of Python dependencies.                                                              |
 
 ---
 
@@ -71,19 +72,38 @@ python app.py
 
 👉 Open **http://127.0.0.1:5000/** in your browser.
 
-### 4. Run the Email Monitor (Optional)
+### 4. Integrate with your Real Email (Optional)
 
-To use this on your real email account:
+To use this script to filter your actual inbox, follow these steps:
 
-1.  Open `email_monitor.py`.
-2.  Edit the `EMAIL_USER` and `EMAIL_PASS` variables with your credentials (use an **App Password** for Gmail).
-3.  Run the script:
+#### Step 1: Enable IMAP access
+
+Most providers (Gmail, Outlook) have this enabled by default, but check your settings to be sure.
+
+#### Step 2: Generate an App Password (Crucial!)
+
+For security reasons, you cannot use your regular email password. You must generate a unique "App Password".
+
+- **Gmail**: Go to [Google Account](https://myaccount.google.com/) -> Security -> 2-Step Verification -> App Passwords. Create one named "SpamScript".
+- **Outlook**: Go to Account Security -> Advanced Security Options -> Create a new App Password.
+
+#### Step 3: Configure the Script
+
+Open `email_monitor.py` and update the configuration section:
+
+```python
+EMAIL_USER = "your_email@gmail.com"
+EMAIL_PASS = "your_16_char_app_password"  # Paste the App Password here
+IMAP_SERVER = "imap.gmail.com"            # Use "outlook.office365.com" for Outlook
+```
+
+#### Step 4: Run the Monitor
 
 ```bash
 python email_monitor.py
 ```
 
-_The script will check your inbox every 60 seconds and alert you if Spam is detected._
+_The script will now run in the background, checking your inbox every 60 seconds. It will print an alert whenever a Spam email is detected._
 
 ---
 
