@@ -126,9 +126,3 @@ _The script will now run in the background, checking your inbox every 60 seconds
     - Removes "stop words" (common words like _the, is, and_).
 2.  **Vectorization**: Uses **TF-IDF** to convert text into numbers based on word importance.
 3.  **Prediction**: The **Multinomial Naive Bayes** classifier calculates the probability of a message being Spam vs. Ham.
-
----
-
-## 📜 Author
-
-Developed as a Machine Learning Portfolio Project.
